@@ -134,7 +134,7 @@ console.log(car);
 
 
 //---2-Structural Patterns
-//--------------2-1-Module Pattern:
+//--------------2-1-Module Pattern: برای سازماندهی و مخفی سازی داده هاست
 const CounterModule = (function () {
     let counter = 0;
     function increase() {
@@ -156,7 +156,7 @@ CounterModule.increase();
 
 console.log(CounterModule.getCount());
 
-//---------------2-2-Decorator Pattern:
+//---------------2-2-Decorator Pattern: برای افزودن قابلیت جدید بدون تغییر ساختار اصلی
 function Car() {
     this.cost = function () {
         return 20000000 ;
@@ -176,7 +176,7 @@ addSunroof(myCar);
 console.log(myCar.cost());
 
 //-------3-Behavioral Patterns
-//---------------3-1-Observer Pattern:
+//---------------3-1-Observer Pattern: برای اطلاع رسانی خودکار بین بخش ها
 class Subject {
     constructor(){
         this.observers = [];
@@ -200,4 +200,18 @@ console.log(subject);
 
 subject.notify(50);
 subject.notify(10);
+
+//--------------------3-2-Strategy Pattern: برای جدا کردن رفتارها و حذف شرط های تو در تو
+//Strategy: قلب آن مجموعه پیاده سازی های مستقل که می شود بین شان سوییچ کرد
+const strategies = {
+    gold: price => price * 0.8,
+    silver: price => price * 0.9,
+    normal: price => price
+};
+
+function calculate(price , type) {
+    return strategies[type](price);
+}
+
+console.log(calculate(100, "silver"));
 
